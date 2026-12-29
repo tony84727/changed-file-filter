@@ -78,6 +78,10 @@ function createGlobberPattern(rules) {
             to: '.*'
         },
         {
+            from: '**',
+            to: '.*'
+        },
+        {
             from: '*',
             to: '[^\\/\\\\]+'
         }
