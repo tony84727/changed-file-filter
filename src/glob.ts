@@ -16,6 +16,10 @@ function createGlobberPattern(rules: string[]): RegExp {
       to: '.*'
     },
     {
+      from: '**',
+      to: '.*'
+    },
+    {
       from: '*',
       to: '[^\\/\\\\]+'
     }

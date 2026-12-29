@@ -36,6 +36,29 @@ describe('globber returned by newGlobber', () => {
         ['src/file', true],
         ['src/nested/file', true]
       ]
+    },
+    {
+      globRules: ['python/**'],
+      expectedMatches: [
+        ['python/pkg/module.py', true],
+        ['python/a', true],
+        ['python-tools/main.py', false],
+        ['other/python/main.py', false]
+      ]
+    },
+    {
+      globRules: ['python/*'],
+      expectedMatches: [
+        ['python/main.py', true],
+        ['python/pkg/module.py', false]
+      ]
+    },
+    {
+      globRules: ['**'],
+      expectedMatches: [
+        ['file', true],
+        ['src/nested/file', true]
+      ]
     }
   ]
   it('matches paths correclty', () => {
